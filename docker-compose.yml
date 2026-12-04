@@ -1,0 +1,51 @@
+# Local / single-host deployment. For production add docker-compose.prod.yml (HTTPS via Caddy).
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql://fth:${POSTGRES_PASSWORD:-fth}@db:5432/fth
+    REDIS_URL: redis://redis:6379/0
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_healthy}
+  volumes: ["./private-key.pem:/srv/private-key.pem:ro"]
+  restart: unless-stopped
+
+services:
+  api:
+    <<: *app
+    ports: ["${API_PORT:-8000}:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  worker:
+    <<: *app
+    command: ["python", "-m", "app.worker_main"]
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: fth
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fth}
+      POSTGRES_DB: fth
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fth -d fth"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:7
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+volumes:
+  pgdata:
+  redisdata:

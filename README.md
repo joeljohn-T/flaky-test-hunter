@@ -1,0 +1,135 @@
+# Flaky Test Hunter
+
+A GitHub App that finds flaky tests from your CI history, comments on pull requests when a
+failure is a known flake, and opens pull requests that quarantine the worst offenders.
+
+**How it decides a test is flaky.** A test is a flake candidate only if it both **passed and
+failed on the same commit** (a re-run, or another run of the same SHA). Candidates with at
+least `MIN_RUNS_FOR_FLAKE` runs are ranked by the lower bound of the 95% Wilson score interval
+on their failure rate, so 1 failure in 2 runs does not outrank 20 in 100. Tests whose lower
+bound is at least `QUARANTINE_MIN_LOWER_BOUND` get a quarantine PR.
+
+## See it working
+
+Installed on [joeljohn-T/flaky-demo](https://github.com/joeljohn-T/flaky-demo), a repository with
+two deliberately flaky tests (failing 30% and 10% of the time) and two stable ones:
+
+- **Quarantine PR opened by the bot:** [flaky-demo#1](https://github.com/joeljohn-T/flaky-demo/pull/1)
+  adds `@pytest.mark.skip` to `test_flaky_30_percent` only.
+- **PR comment from the bot:** [flaky-demo#2](https://github.com/joeljohn-T/flaky-demo/pull/2)
+  says "every failure in this run is a known flake, so a re-run will probably pass".
+- **Dashboard** for the same repository. Both flaky tests are found, the stable tests are not:
+
+![Dashboard](docs/dashboard.png)
+
+**Benchmark** (seeded, 5 seeds, real pytest executions, [full results](benchmark/results.md)):
+detection recall **0.911** and precision **0.672**; at the quarantine threshold, precision
+**1.000** and recall **0.667**. Every false positive came from a simulated CI outage (see
+*Known limitation* below). No stable test or real regression was ever flagged.
+
+## What it does
+
+| Feature | Where |
+|---|---|
+| Verified webhooks (HMAC SHA-256, constant-time compare) | `app/security.py`, `app/main.py` |
+| Idempotent processing: delivery dedupe in Redis, `ON CONFLICT DO NOTHING` inserts | `app/main.py`, `app/db.py` |
+| Redis/RQ worker with 3 retries (10 s, 60 s, 5 min); a delivery whose job fails permanently is released so a GitHub redelivery is processed | `app/worker.py` |
+| JUnit ingestion from the run's `junit-<run_attempt>` artifact | `app/github.py`, `app/junit.py` |
+| One PR comment per PR, updated on each run, listing which failures are known flakes | `app/worker.py` |
+| Quarantine PR that adds `@pytest.mark.skip(reason=...)` to the exact test (AST based, handles classes, parametrized ids, existing decorators, missing `import pytest`, CRLF) | `app/quarantine.py` |
+| Dashboard: flake rate, CI time wasted, ranked flaky tests, quarantine status | `/dashboard`, `/api/summary?repo=owner/name` |
+| Seeded benchmark measuring precision and recall | `benchmark/` |
+
+**Metric definitions.** A failed run attempt is *flaky-only* when every test that failed in
+it is a known flake. *Flake rate* is flaky-only attempts divided by all attempts. *CI time
+wasted* is the summed wall-clock duration of flaky-only attempts: time that only a re-run fixed.
+
+## The repository being monitored
+
+Its workflow must upload the JUnit report as an artifact named `junit-<run_attempt>`:
+
+```yaml
+- run: pytest --junitxml=report.xml
+- if: always()
+  uses: actions/upload-artifact@v4
+  with:
+    name: junit-${{ github.run_attempt }}
+    path: report.xml
+```
+
+Any JUnit producer works for detection. Quarantine PRs currently support pytest only.
+
+## GitHub App setup
+
+1. Create a GitHub App (Settings → Developer settings → GitHub Apps).
+   - Webhook URL: `https://<your-host>/webhook`; set a webhook secret.
+   - Repository permissions: **Actions: read**, **Contents: read & write**,
+     **Pull requests: read & write**, Metadata: read.
+   - Subscribe to the **Workflow run** event.
+2. Generate a private key and save it as `private-key.pem` next to `docker-compose.yml`
+   **before** the first `docker compose up`. If the file is missing, Docker creates a
+   directory in its place and authentication fails with
+   `401 JSON web token could not be decoded`. If that happens, delete the directory, put the
+   file in place, and run `docker compose up -d --force-recreate`.
+3. Copy `.env.example` to `.env` and fill in `GITHUB_APP_ID` (the numeric **App ID**, not
+   the Client ID), `GITHUB_WEBHOOK_SECRET`, `POSTGRES_PASSWORD` and `DASHBOARD_PASSWORD`.
+4. Install the App on the repositories to watch.
+
+## Run locally
+
+```bash
+docker compose up -d --build
+curl localhost:8000/healthz                  # {"ok": true} once Postgres and Redis are reachable
+ngrok http 8000 --url=<your-static-domain>   # point the App's webhook URL at it
+```
+
+Dashboard: `http://localhost:8000/dashboard` (HTTP Basic, `DASHBOARD_USER` / `DASHBOARD_PASSWORD`).
+The schema is applied automatically and idempotently whenever the api or worker starts.
+
+Note: `POSTGRES_PASSWORD` only takes effect when the database volume is first created.
+
+## Deploy to production
+
+Any host with Docker and a public DNS name (a small VM is enough):
+
+```bash
+# on the server, with .env and private-key.pem in place
+DOMAIN=fth.example.com docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+```
+
+Caddy terminates HTTPS with an automatic Let's Encrypt certificate and proxies to the api,
+which is then no longer published directly. Postgres and Redis are never exposed. Set the App's
+webhook URL to `https://fth.example.com/webhook`.
+
+On platforms without file mounts, put the PEM in `GITHUB_PRIVATE_KEY` (newlines as `\n`)
+instead of using `GITHUB_PRIVATE_KEY_PATH`, run `uvicorn app.main:app` and
+`python -m app.worker_main` as two processes, and point `DATABASE_URL` / `REDIS_URL` at
+managed services.
+
+Back up the `pgdata` volume. That is the only state worth keeping.
+
+## Tests and benchmark
+
+```bash
+docker compose exec api python -m pytest -q          # unit + Postgres integration tests
+docker compose run --rm -v "$PWD/benchmark:/srv/benchmark" api python -m benchmark.run_benchmark
+```
+
+The benchmark generates a pytest suite with known ground truth: stable tests, flaky tests at
+several rates, real regressions, and tests hit by a simulated CI outage. It runs the suite with
+real pytest over a simulated commit history, re-running failed commits as a developer would,
+and ingests and detects with the production code. Latest measured results:
+[`benchmark/results.md`](benchmark/results.md).
+
+**Known limitation, measured by the benchmark:** an infrastructure outage that fails several
+tests at once and then passes on re-run looks exactly like flakiness to same-commit flip
+detection, so those tests get flagged. With the default threshold their Wilson lower bound
+stays below the quarantine line, so they are reported but not quarantined.
+
+## Operations
+
+- A quarantine PR that was closed without merging keeps its tests recorded as quarantined.
+  Delete their rows from the `quarantine` table to let the bot propose them again.
+- Turn features off with `ENABLE_PR_COMMENTS=false` or `ENABLE_QUARANTINE=false`.
+- Jobs that failed permanently are in RQ's failed-job registry
+  (`rq info --url redis://redis:6379/0` inside a container).

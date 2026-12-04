@@ -1,0 +1,7 @@
+.env
+*.pem
+.venv
+.git
+__pycache__
+.pytest_cache
+benchmark/work

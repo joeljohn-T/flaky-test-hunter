@@ -1,0 +1,14 @@
+# Production override: HTTPS on your domain via Caddy (automatic Let's Encrypt certificates).
+#   DOMAIN=fth.example.com POSTGRES_PASSWORD=... docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+services:
+  api:
+    ports: !reset []
+  caddy:
+    image: caddy:2
+    command: caddy reverse-proxy --from ${DOMAIN:?set DOMAIN} --to api:8000
+    ports: ["80:80", "443:443"]
+    volumes: [caddydata:/data]
+    depends_on: [api]
+    restart: unless-stopped
+volumes:
+  caddydata:

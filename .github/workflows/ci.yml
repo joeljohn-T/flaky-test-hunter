@@ -1,0 +1,26 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_USER: fth, POSTGRES_PASSWORD: fth, POSTGRES_DB: fth}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U fth" --health-interval 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://fth:fth@localhost:5432/fth
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - name: Benchmark (one seed, smoke)
+        run: python -m benchmark.run_benchmark --seeds 1 --commits 15 --out /tmp
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t flaky-test-hunter .
