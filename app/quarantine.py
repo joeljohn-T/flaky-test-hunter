@@ -21,6 +21,16 @@ def locate_candidates(test_id: str) -> Iterator[tuple[str, list[str], str]]:
         yield "/".join(parts[:k]) + ".py", parts[k:], func
 
 
+def match_paths(relpath: str, paths: set[str] | None) -> list[str]:
+    """Repo files that `relpath` can refer to. pytest names modules relative to its rootdir,
+    which may be a subfolder (e.g. "tests/test_a.py" can live at "backend/tests/test_a.py").
+    With no file listing available, fall back to the path as-is."""
+    if paths is None:
+        return [relpath]
+    hits = [p for p in paths if p == relpath or p.endswith("/" + relpath)]
+    return sorted(hits, key=lambda p: (p.count("/"), p))
+
+
 def _find(body: list[ast.stmt], classes: list[str], func: str):
     for cls in classes:
         node = next((n for n in body if isinstance(n, ast.ClassDef) and n.name == cls), None)

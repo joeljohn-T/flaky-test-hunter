@@ -40,3 +40,11 @@ def test_idempotent_and_missing():
 def test_preserves_crlf():
     out = add_skip_marker("def test_a():\r\n    pass\r\n", [], "test_a", MARKER_TAG)
     assert "\n" not in out.replace("\r\n", "")
+
+
+def test_match_paths_finds_tests_under_a_subfolder_rootdir():
+    from app.quarantine import match_paths
+    paths = {"backend/tests/test_a.py", "tests/test_a.py", "other/xtests/test_a.py", "README.md"}
+    assert match_paths("tests/test_a.py", paths) == ["tests/test_a.py", "backend/tests/test_a.py"]
+    assert match_paths("tests/test_zzz.py", paths) == []
+    assert match_paths("tests/test_a.py", None) == ["tests/test_a.py"]

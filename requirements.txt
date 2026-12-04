@@ -6,3 +6,4 @@ psycopg[binary,pool]==3.2.3
 httpx==0.28.1
 PyJWT[crypto]==2.10.1
 pytest==8.3.4
+defusedxml==0.7.1

@@ -1,5 +1,6 @@
 import base64
 import io
+import re
 import time
 import zipfile
 
@@ -20,6 +21,30 @@ def _app_jwt() -> str:
     now = int(time.time())
     return jwt.encode({"iat": now - 60, "exp": now + 9 * 60, "iss": config.GITHUB_APP_ID},
                       _private_key(), algorithm="RS256")
+
+
+def select_artifacts(artifacts: list[dict], attempt_started_at: str | None) -> list[dict]:
+    """Artifacts that may hold test reports of THIS run attempt.
+
+    The artifact name must match ARTIFACT_NAME_PATTERN and fit in MAX_ARTIFACT_BYTES. Artifacts
+    created before this attempt started belong to an earlier attempt (when only failed jobs
+    are re-run, the other jobs' artifacts are carried over), so they are excluded."""
+    pattern = re.compile(config.ARTIFACT_NAME_PATTERN)
+    out = []
+    for a in artifacts:
+        if a.get("expired") or not pattern.search(a.get("name", "")):
+            continue
+        if a.get("size_in_bytes", 0) > config.MAX_ARTIFACT_BYTES:
+            continue
+        if attempt_started_at and a.get("created_at") and a["created_at"] < attempt_started_at:
+            continue  # both are UTC ISO-8601 strings from GitHub, so they compare correctly
+        out.append(a)
+    return out
+
+
+def artifact_stem(name: str, attempt: int) -> str:
+    """'junit-py3.12-2' on attempt 2 -> 'junit-py3.12', so a leg keeps its name across re-runs."""
+    return name.removesuffix(f"-{attempt}")
 
 
 def installation_token(client: httpx.Client, installation_id: int) -> str:
@@ -50,18 +75,37 @@ class RepoAPI:
         return r.json() if r.content else {}
 
     # --- artifacts -----------------------------------------------------------
-    def junit_files_for_run(self, run_id: int, attempt: int) -> list[bytes]:
-        """Return every *.xml inside the run's `junit-<attempt>` artifact."""
-        arts = self._ok(self.get(f"/actions/runs/{run_id}/artifacts", params={"per_page": 100}))
-        xmls: list[bytes] = []
-        for art in arts.get("artifacts", []):
-            if art.get("expired") or art["name"] != f"junit-{attempt}":
-                continue
+    def list_artifacts(self, run_id: int) -> list[dict]:
+        arts: list[dict] = []
+        for page in range(1, 11):
+            d = self._ok(self.get(f"/actions/runs/{run_id}/artifacts", params={"per_page": 100, "page": page}))
+            arts += d.get("artifacts", [])
+            if len(arts) >= d.get("total_count", 0) or not d.get("artifacts"):
+                break
+        return arts
+
+    def junit_reports_for_run(self, run_id: int, attempt: int,
+                              attempt_started_at: str | None) -> list[tuple[str, bytes]]:
+        """Return (variant, xml) for every JUnit report this run attempt uploaded."""
+        reports: list[tuple[str, bytes]] = []
+        for art in select_artifacts(self.list_artifacts(run_id), attempt_started_at):
             z = self.c.get(art["archive_download_url"], headers=self.h, follow_redirects=True)
             z.raise_for_status()
             with zipfile.ZipFile(io.BytesIO(z.content)) as zf:
-                xmls += [zf.read(n) for n in zf.namelist() if n.lower().endswith(".xml")]
-        return xmls
+                xmls = [i for i in zf.infolist() if i.filename.lower().endswith(".xml")
+                        and i.file_size <= config.MAX_REPORT_BYTES]
+                stem = artifact_stem(art["name"], attempt)
+                for info in xmls:
+                    variant = stem if len(xmls) == 1 else f"{stem}/{info.filename}"
+                    reports.append((variant, zf.read(info)))
+        return reports
+
+    def tree_paths(self, sha: str) -> set[str] | None:
+        """Every file path in the repo at `sha`, or None if the tree is too big to list."""
+        d = self._ok(self.get(f"/git/trees/{sha}", params={"recursive": "1"}))
+        if d.get("truncated"):
+            return None
+        return {e["path"] for e in d.get("tree", []) if e.get("type") == "blob"}
 
     # --- pull requests & comments -------------------------------------------
     def open_prs_for_commit(self, sha: str) -> list[int]:

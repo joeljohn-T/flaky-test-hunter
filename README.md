@@ -46,18 +46,34 @@ wasted* is the summed wall-clock duration of flaky-only attempts: time that only
 
 ## The repository being monitored
 
-Its workflow must upload the JUnit report as an artifact named `junit-<run_attempt>`:
+Its workflow only has to upload its JUnit XML report(s) as an artifact. Any JUnit producer
+works for detection: pytest, Maven Surefire, jest-junit, Go's gotestsum and others.
 
 ```yaml
 - run: pytest --junitxml=report.xml
 - if: always()
   uses: actions/upload-artifact@v4
   with:
-    name: junit-${{ github.run_attempt }}
+    name: junit-${{ matrix.os }}-${{ github.run_attempt }}   # any name matching ARTIFACT_NAME_PATTERN
     path: report.xml
 ```
 
-Any JUnit producer works for detection. Quarantine PRs currently support pytest only.
+- **Artifact discovery.** Every artifact whose name matches `ARTIFACT_NAME_PATTERN` (default:
+  contains junit, xunit, test, report, result or surefire) is searched. Only XML files whose root
+  is `<testsuite>` or `<testsuites>` count; coverage reports and other XML are ignored. Reports
+  are parsed with `defusedxml`, because they are untrusted input. Size caps:
+  `MAX_ARTIFACT_MB` (default 100) and `MAX_REPORT_MB` (default 50).
+- **Re-runs.** An artifact is attributed to the run attempt during which it was created, so
+  "Re-run failed jobs" works whatever the artifact is called. A trailing `-<run_attempt>` is
+  stripped from the name, so a leg keeps the same identity across attempts.
+- **Matrix builds.** Each artifact (each XML file, if one artifact holds several) is a separate
+  *variant*. A test counts as flaky only if it passes and fails on the same commit **within one
+  variant**, and its failure rate is computed only over the variants where it flipped. A test
+  that always fails on Windows and always passes on Linux is a platform bug, not a flake, and is
+  not flagged.
+- **Quarantine** supports pytest. The test file is located by searching the repository tree,
+  so a pytest rootdir in a subfolder (`backend/tests/test_x.py`) or a monorepo layout works.
+  When the source cannot be found, the test is recorded as "source not found" and left alone.
 
 ## GitHub App setup
 

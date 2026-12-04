@@ -51,7 +51,8 @@ def _process(payload: dict) -> dict:
 
     with httpx.Client(timeout=60) as client:
         api = github.RepoAPI(client, github.installation_token(client, installation_id), repo)
-        cases = [tc for blob in api.junit_files_for_run(run_id, attempt) for tc in parse_junit(blob)]
+        reports = api.junit_reports_for_run(run_id, attempt, run.get("run_started_at"))
+        cases = [tc for variant, blob in reports for tc in parse_junit(blob, variant)]
 
         with db.connect() as conn, conn.cursor() as cur:
             cur.execute(
@@ -92,12 +93,13 @@ def flaky_tests(repo: str) -> list[dict]:
         cur.execute(db.FLAKY_QUERY, {"repo": repo})
         rows = cur.fetchall()
     out = []
-    for test_id, runs, failures, flips, failed_s in rows:
+    for test_id, runs, failures, flips, failed_s, variants in rows:
         if runs < config.MIN_RUNS_FOR_FLAKE:
             continue
         out.append({
             "test_id": test_id, "runs": runs, "failures": failures,
             "flip_commits": flips, "failed_seconds": float(failed_s),
+            "variants": [v for v in variants if v],
             "severity": wilson_lower(failures, runs),
         })
     return sorted(out, key=lambda r: r["severity"], reverse=True)
@@ -166,21 +168,13 @@ def quarantine_new_flakes(api: github.RepoAPI, repo: str, base: str, run_id: int
     branch, pr_url = None, None
     try:
         base_sha = api.branch_sha(base)
-        files: dict[str, list] = {}   # path -> [new_source, blob_sha]
+        repo_paths = api.tree_paths(base_sha)
+        files: dict[str, list] = {}   # path -> [new_source, blob_sha, original_source]
         placed, missing = [], []
         for t in claimed:
-            for path, classes, func in quarantine.locate_candidates(t):
-                if path not in files:
-                    got = api.get_file(path, base_sha)
-                    if got is None:
-                        continue
-                    files[path] = [got[0], got[1], got[0]]
-                new = quarantine.add_skip_marker(files[path][0], classes, func,
-                                                 quarantine.reason_for(wanted[t]))
-                if new is not None:
-                    files[path][0] = new
-                    placed.append((t, path))
-                    break
+            path = _place_marker(api, base_sha, repo_paths, files, t, wanted[t])
+            if path:
+                placed.append((t, path))
             else:
                 missing.append(t)
         changed = {p: v for p, v in files.items() if v[0] != v[2]}
@@ -205,6 +199,22 @@ def quarantine_new_flakes(api: github.RepoAPI, repo: str, base: str, run_id: int
         if branch and not pr_url:
             api.delete_branch(branch)
         raise
+
+
+def _place_marker(api, base_sha, repo_paths, files, test_id, flake) -> str | None:
+    """Add the skip marker to the first file that really defines the test; return its path."""
+    for relpath, classes, func in quarantine.locate_candidates(test_id):
+        for path in quarantine.match_paths(relpath, repo_paths):
+            if path not in files:
+                got = api.get_file(path, base_sha)
+                if got is None:
+                    continue
+                files[path] = [got[0], got[1], got[0]]
+            new = quarantine.add_skip_marker(files[path][0], classes, func, quarantine.reason_for(flake))
+            if new is not None:
+                files[path][0] = new
+                return path
+    return None
 
 
 def quarantine_title(placed: list) -> str:

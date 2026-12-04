@@ -36,38 +36,45 @@ def insert_results(cur, repo, run_id, attempt, sha, branch, cases) -> int:
     for tc in cases:
         cur.execute(
             """INSERT INTO test_results
-               (repo, run_id, run_attempt, commit_sha, branch, test_id, status, duration_s)
-               VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
-               ON CONFLICT (repo, run_id, run_attempt, test_id) DO NOTHING""",
-            (repo, run_id, attempt, sha, branch, tc.test_id, tc.status, tc.duration_s),
+               (repo, run_id, run_attempt, commit_sha, branch, variant, test_id, status, duration_s)
+               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+               ON CONFLICT (repo, run_id, run_attempt, variant, test_id) DO NOTHING""",
+            (repo, run_id, attempt, sha, branch, tc.variant, tc.test_id, tc.status, tc.duration_s),
         )
         inserted += cur.rowcount
     return inserted
 
 
-# A test is a flake candidate when it both passed and failed on the same commit.
+# A test is a flake candidate when, within ONE variant (e.g. one matrix leg), it both passed
+# and failed on the same commit. Its runs and failures are then counted only in the variants
+# where it flipped, so a leg where it fails deterministically (a platform bug) does not
+# inflate its failure rate.
 FLAKY_QUERY = """
-WITH per_test AS (
-    SELECT test_id,
-           COUNT(*) FILTER (WHERE status <> 'skipped')            AS runs,
-           COUNT(*) FILTER (WHERE status = 'failed')              AS failures,
-           SUM(duration_s) FILTER (WHERE status = 'failed')       AS failed_seconds
-    FROM test_results WHERE repo = %(repo)s GROUP BY test_id
+WITH flip_groups AS (
+    SELECT test_id, variant, commit_sha
+    FROM test_results
+    WHERE repo = %(repo)s AND status <> 'skipped'
+    GROUP BY test_id, variant, commit_sha
+    HAVING COUNT(*) FILTER (WHERE status = 'passed') > 0
+       AND COUNT(*) FILTER (WHERE status = 'failed') > 0
+),
+flaky_variants AS (SELECT DISTINCT test_id, variant FROM flip_groups),
+per_test AS (
+    SELECT t.test_id,
+           COUNT(*) FILTER (WHERE t.status <> 'skipped')          AS runs,
+           COUNT(*) FILTER (WHERE t.status = 'failed')            AS failures,
+           SUM(t.duration_s) FILTER (WHERE t.status = 'failed')   AS failed_seconds
+    FROM test_results t JOIN flaky_variants v USING (test_id, variant)
+    WHERE t.repo = %(repo)s
+    GROUP BY t.test_id
 ),
 flips AS (
-    SELECT test_id, COUNT(*) AS flip_commits FROM (
-        SELECT test_id, commit_sha
-        FROM test_results
-        WHERE repo = %(repo)s AND status <> 'skipped'
-        GROUP BY test_id, commit_sha
-        HAVING COUNT(*) FILTER (WHERE status='passed') > 0
-           AND COUNT(*) FILTER (WHERE status='failed') > 0
-    ) s GROUP BY test_id
+    SELECT test_id, COUNT(DISTINCT commit_sha) AS flip_commits,
+           ARRAY_AGG(DISTINCT variant) AS variants
+    FROM flip_groups GROUP BY test_id
 )
-SELECT p.test_id, p.runs, p.failures, COALESCE(f.flip_commits, 0) AS flip_commits,
-       COALESCE(p.failed_seconds, 0) AS failed_seconds
-FROM per_test p LEFT JOIN flips f USING (test_id)
-WHERE COALESCE(f.flip_commits, 0) > 0
+SELECT p.test_id, p.runs, p.failures, f.flip_commits, COALESCE(p.failed_seconds, 0), f.variants
+FROM per_test p JOIN flips f USING (test_id)
 """
 
 # Run attempts that failed, and whether every failed test in them is a known flake.

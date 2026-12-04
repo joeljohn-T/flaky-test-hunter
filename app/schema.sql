@@ -9,11 +9,16 @@ CREATE TABLE IF NOT EXISTS test_results (
     test_id      TEXT        NOT NULL,           -- classname::name
     status       TEXT        NOT NULL CHECK (status IN ('passed','failed','skipped')),
     duration_s   DOUBLE PRECISION NOT NULL DEFAULT 0,
-    created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
-    -- idempotency: re-processing the same report can never double count
-    UNIQUE (repo, run_id, run_attempt, test_id)
+    created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE INDEX IF NOT EXISTS idx_tr_repo_test   ON test_results (repo, test_id);
+-- variant: which report a result came from (e.g. one matrix leg's artifact).
+ALTER TABLE test_results ADD COLUMN IF NOT EXISTS variant TEXT NOT NULL DEFAULT '';
+-- idempotency: re-processing the same report can never double count.
+-- (Older databases had this without `variant`; replace that constraint.)
+ALTER TABLE test_results DROP CONSTRAINT IF EXISTS test_results_repo_run_id_run_attempt_test_id_key;
+CREATE UNIQUE INDEX IF NOT EXISTS uq_tr_result
+    ON test_results (repo, run_id, run_attempt, variant, test_id);
+CREATE INDEX IF NOT EXISTS idx_tr_repo_test   ON test_results (repo, test_id, variant);
 CREATE INDEX IF NOT EXISTS idx_tr_repo_commit ON test_results (repo, commit_sha, test_id);
 CREATE INDEX IF NOT EXISTS idx_tr_run         ON test_results (repo, run_id, run_attempt);
 

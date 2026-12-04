@@ -14,6 +14,11 @@ GITHUB_API = os.getenv("GITHUB_API", "https://api.github.com")
 MIN_RUNS_FOR_FLAKE = int(os.getenv("MIN_RUNS_FOR_FLAKE", "5"))
 QUARANTINE_MIN_LOWER_BOUND = float(os.getenv("QUARANTINE_MIN_LOWER_BOUND", "0.02"))
 
+# Which workflow artifacts to search for JUnit XML (regex on the artifact name), and size caps.
+ARTIFACT_NAME_PATTERN = os.getenv("ARTIFACT_NAME_PATTERN", r"(?i)junit|xunit|test|report|result|surefire")
+MAX_ARTIFACT_BYTES = int(os.getenv("MAX_ARTIFACT_MB", "100")) * 1024 * 1024
+MAX_REPORT_BYTES = int(os.getenv("MAX_REPORT_MB", "50")) * 1024 * 1024
+
 # Feature switches
 ENABLE_PR_COMMENTS = os.getenv("ENABLE_PR_COMMENTS", "true").lower() == "true"
 ENABLE_QUARANTINE = os.getenv("ENABLE_QUARANTINE", "true").lower() == "true"

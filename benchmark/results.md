@@ -1,6 +1,6 @@
 # Benchmark results
 
-Generated 2026-12-04 13:27:00 UTC by `python -m benchmark.run_benchmark --seeds 1 2 3 4 5 --commits 40 --max-attempts 3`.
+Generated 2026-12-04 17:32:07 UTC by `python -m benchmark.run_benchmark --seeds 1 2 3 4 5 --commits 40 --max-attempts 3`.
 Every number below was measured by executing real pytest runs and the production detector; see the docstring of `benchmark/run_benchmark.py` for the setup.
 
 Suite per seed: 30 stable, 9 flaky (p = 0.01, 0.02, 0.05, 0.05, 0.1, 0.1, 0.2, 0.3, 0.5), 4 real regressions, 4 tests hit by a CI outage on 2 commits. Thresholds: MIN_RUNS_FOR_FLAKE=5, QUARANTINE_MIN_LOWER_BOUND=0.02.
