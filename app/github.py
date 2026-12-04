@@ -47,6 +47,19 @@ def artifact_stem(name: str, attempt: int) -> str:
     return name.removesuffix(f"-{attempt}")
 
 
+def reports_from_zip(content: bytes, artifact_name: str, attempt: int) -> list[tuple[str, bytes]]:
+    """(variant, xml) for every XML file in a downloaded artifact archive."""
+    out = []
+    with zipfile.ZipFile(io.BytesIO(content)) as zf:
+        xmls = [i for i in zf.infolist() if i.filename.lower().endswith(".xml")
+                and i.file_size <= config.MAX_REPORT_BYTES]
+        stem = artifact_stem(artifact_name, attempt)
+        for info in xmls:
+            variant = stem if len(xmls) == 1 else f"{stem}/{info.filename}"
+            out.append((variant, zf.read(info)))
+    return out
+
+
 def installation_token(client: httpx.Client, installation_id: int) -> str:
     r = client.post(
         f"{config.GITHUB_API}/app/installations/{installation_id}/access_tokens",
@@ -91,13 +104,7 @@ class RepoAPI:
         for art in select_artifacts(self.list_artifacts(run_id), attempt_started_at):
             z = self.c.get(art["archive_download_url"], headers=self.h, follow_redirects=True)
             z.raise_for_status()
-            with zipfile.ZipFile(io.BytesIO(z.content)) as zf:
-                xmls = [i for i in zf.infolist() if i.filename.lower().endswith(".xml")
-                        and i.file_size <= config.MAX_REPORT_BYTES]
-                stem = artifact_stem(art["name"], attempt)
-                for info in xmls:
-                    variant = stem if len(xmls) == 1 else f"{stem}/{info.filename}"
-                    reports.append((variant, zf.read(info)))
+            reports += reports_from_zip(z.content, art["name"], attempt)
         return reports
 
     def tree_paths(self, sha: str) -> set[str] | None:

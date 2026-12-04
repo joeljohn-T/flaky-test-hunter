@@ -1,0 +1,462 @@
+{
+  "repo": "dask/distributed",
+  "workflow": "tests.yaml",
+  "since": "2026-09-05",
+  "repeated_only": true,
+  "artifact_pattern": "^((ubuntu-latest|ubuntu-24\\.04-arm|windows-latest)-py313|macos-latest-py315)-test-ci-(not)?ci1$",
+  "scanned_at": "2026-12-04T18:03:27+00:00",
+  "runs_listed": 204,
+  "first_run": "2026-09-05T06:01:39Z",
+  "last_run": "2026-12-04T06:00:50Z",
+  "run_attempts": 211,
+  "commits": 22,
+  "test_results": 2579688,
+  "distinct_tests": 4195,
+  "variants": 8,
+  "failed_results": 118,
+  "outage_bursts_excluded": 1,
+  "flaky_tests": [
+    {
+      "test_id": "distributed.tests.test_gc::test_gc_diagnosis_cpu_time",
+      "runs": 199,
+      "failures": 22,
+      "flip_commits": 7,
+      "failed_seconds": 552.6740000000002,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.07414855933400147
+    },
+    {
+      "test_id": "distributed.tests.test_scheduler::test_rebalance_dead_recipient",
+      "runs": 32,
+      "failures": 3,
+      "flip_commits": 3,
+      "failed_seconds": 0.34099999999999997,
+      "variants": [
+        "macos-latest-py315-test-ci-ci1"
+      ],
+      "severity": 0.032400962626319516
+    },
+    {
+      "test_id": "distributed.tests.test_steal::test_dont_steal_long_running_tasks",
+      "runs": 396,
+      "failures": 14,
+      "flip_commits": 3,
+      "failed_seconds": 420.784,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-ci1",
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.021173983242906782
+    },
+    {
+      "test_id": "distributed.diagnostics.tests.test_scheduler_plugin::test_failing_sync_add_remove_worker",
+      "runs": 31,
+      "failures": 2,
+      "flip_commits": 2,
+      "failed_seconds": 0.2,
+      "variants": [
+        "macos-latest-py315-test-ci-notci1"
+      ],
+      "severity": 0.017874407775063144
+    },
+    {
+      "test_id": "distributed.tests.test_scheduler::test_delete_worker_data_bad_worker",
+      "runs": 32,
+      "failures": 2,
+      "flip_commits": 2,
+      "failed_seconds": 0.17099999999999999,
+      "variants": [
+        "macos-latest-py315-test-ci-ci1"
+      ],
+      "severity": 0.01731020319515724
+    },
+    {
+      "test_id": "distributed.dashboard.tests.test_components::test_profile_time_plot",
+      "runs": 201,
+      "failures": 5,
+      "flip_commits": 2,
+      "failed_seconds": 0.015,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.010670974467623112
+    },
+    {
+      "test_id": "distributed.tests.test_spans::test_active_cpu_seconds_change_nthreads",
+      "runs": 29,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.196,
+      "variants": [
+        "macos-latest-py315-test-ci-notci1"
+      ],
+      "severity": 0.006113056614032264
+    },
+    {
+      "test_id": "distributed.tests.test_publish::test_datasets_getitem",
+      "runs": 30,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "macos-latest-py315-test-ci-notci1"
+      ],
+      "severity": 0.005908437994857381
+    },
+    {
+      "test_id": "distributed.http.scheduler.tests.test_scheduler_http::test_prefix",
+      "runs": 31,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.842,
+      "variants": [
+        "macos-latest-py315-test-ci-notci1"
+      ],
+      "severity": 0.00571707408694444
+    },
+    {
+      "test_id": "distributed.shuffle.tests.test_rechunk::test_rechunk_with_fully_unknown_dimension[x3-chunks3]",
+      "runs": 31,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "macos-latest-py315-test-ci-notci1"
+      ],
+      "severity": 0.00571707408694444
+    },
+    {
+      "test_id": "distributed.shuffle.tests.test_shuffle::test_closed_input_only_worker_during_transfer",
+      "runs": 187,
+      "failures": 3,
+      "flip_commits": 1,
+      "failed_seconds": 150.865,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.00547063746260001
+    },
+    {
+      "test_id": "distributed.tests.test_client::test_threadsafe_compute",
+      "runs": 33,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "macos-latest-py315-test-ci-ci1"
+      ],
+      "severity": 0.005369272089651719
+    },
+    {
+      "test_id": "distributed.dashboard.tests.test_worker_bokeh::test_routes",
+      "runs": 200,
+      "failures": 3,
+      "flip_commits": 1,
+      "failed_seconds": 4.132,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.005114145184492383
+    },
+    {
+      "test_id": "distributed.http.scheduler.tests.test_scheduler_http::test_prometheus_collect_worker_states",
+      "runs": 195,
+      "failures": 2,
+      "flip_commits": 2,
+      "failed_seconds": 1.455,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0028171396519349632
+    },
+    {
+      "test_id": "distributed.tests.test_stress::test_close_connections",
+      "runs": 198,
+      "failures": 2,
+      "flip_commits": 1,
+      "failed_seconds": 61.194,
+      "variants": [
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.002774388034610703
+    },
+    {
+      "test_id": "distributed.tests.test_batched::test_stress",
+      "runs": 199,
+      "failures": 2,
+      "flip_commits": 1,
+      "failed_seconds": 25.806,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0027604243911927527
+    },
+    {
+      "test_id": "distributed.tests.test_jupyter::test_shutdowns_cleanly",
+      "runs": 199,
+      "failures": 2,
+      "flip_commits": 1,
+      "failed_seconds": 42.016999999999996,
+      "variants": [
+        "ubuntu-24.04-arm-py313-test-ci-notci1"
+      ],
+      "severity": 0.0027604243911927527
+    },
+    {
+      "test_id": "distributed.dashboard.tests.test_components::test_profile_time_plot_disabled",
+      "runs": 201,
+      "failures": 2,
+      "flip_commits": 2,
+      "failed_seconds": 0.006,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0027329145816828567
+    },
+    {
+      "test_id": "distributed.deploy.tests.test_subprocess::test_subprocess_cluster_does_not_depend_on_logging",
+      "runs": 226,
+      "failures": 2,
+      "flip_commits": 2,
+      "failed_seconds": 5.468,
+      "variants": [
+        "macos-latest-py315-test-ci-notci1",
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0024301812332489575
+    },
+    {
+      "test_id": "distributed.dashboard.tests.test_scheduler_bokeh::test_simple",
+      "runs": 186,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0009496635866061408
+    },
+    {
+      "test_id": "distributed.shuffle.tests.test_shuffle::test_closed_worker_during_unpack",
+      "runs": 187,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 60.041,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0009445818095611407
+    },
+    {
+      "test_id": "distributed.deploy.tests.test_subprocess::test_basic",
+      "runs": 195,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 2.086,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.000905805133662179
+    },
+    {
+      "test_id": "distributed.cli.tests.test_dask_scheduler::test_multiple_workers_2",
+      "runs": 197,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 30.822,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008966033639121092
+    },
+    {
+      "test_id": "distributed.cli.tests.test_dask_worker::test_dashboard_non_standard_ports",
+      "runs": 197,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 2.935,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008966033639121092
+    },
+    {
+      "test_id": "distributed.cli.tests.test_tls_cli::test_nanny",
+      "runs": 197,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.564,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008966033639121092
+    },
+    {
+      "test_id": "distributed.cli.tests.test_tls_cli::test_separate_key_cert",
+      "runs": 197,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.106,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008966033639121092
+    },
+    {
+      "test_id": "distributed.cli.tests.test_tls_cli::test_use_config_file",
+      "runs": 197,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.613,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008966033639121092
+    },
+    {
+      "test_id": "distributed.dashboard.tests.test_scheduler_bokeh::test_https_support",
+      "runs": 197,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008966033639121092
+    },
+    {
+      "test_id": "distributed.tests.test_scheduler::test_memory",
+      "runs": 198,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 14.98,
+      "variants": [
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.0008920722330250877
+    },
+    {
+      "test_id": "distributed.tests.test_scheduler::test_restart_waits_for_new_workers",
+      "runs": 198,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 60.369,
+      "variants": [
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.0008920722330250877
+    },
+    {
+      "test_id": "distributed.tests.test_steal::test_dont_steal_fast_tasks_compute_time",
+      "runs": 198,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.106,
+      "variants": [
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.0008920722330250877
+    },
+    {
+      "test_id": "distributed.tests.test_worker::test_statistical_profiling_cycle",
+      "runs": 198,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.87,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.0008920722330250877
+    },
+    {
+      "test_id": "distributed.tests.test_client::test_computation_object_code_client_submit_dict_comp",
+      "runs": 199,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.506,
+      "variants": [
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.000887586669487734
+    },
+    {
+      "test_id": "distributed.tests.test_failed_workers::test_restart_sync",
+      "runs": 199,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.000887586669487734
+    },
+    {
+      "test_id": "distributed.tests.test_nanny::test_lifetime",
+      "runs": 199,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.000887586669487734
+    },
+    {
+      "test_id": "distributed.tests.test_spans::test_active_cpu_seconds_trivial",
+      "runs": 199,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.683,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.000887586669487734
+    },
+    {
+      "test_id": "distributed.tests.test_tls_functional::test_work_stealing",
+      "runs": 199,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "ubuntu-24.04-arm-py313-test-ci-notci1"
+      ],
+      "severity": 0.000887586669487734
+    },
+    {
+      "test_id": "distributed.cli.tests.test_tls_cli::test_sni",
+      "runs": 200,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.409,
+      "variants": [
+        "ubuntu-24.04-arm-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008831459893662051
+    },
+    {
+      "test_id": "distributed.deploy.tests.test_adaptive::test_min_max",
+      "runs": 200,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.582,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008831459893662051
+    },
+    {
+      "test_id": "distributed.protocol.tests.test_serialize::test_serialize_list_compress",
+      "runs": 200,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008831459893662051
+    }
+  ]
+}

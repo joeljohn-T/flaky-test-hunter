@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app app
 COPY tests tests
 COPY benchmark benchmark
+COPY scripts scripts
 RUN useradd --uid 10001 --no-create-home fth && chown -R fth /srv
 USER fth
 EXPOSE 8000

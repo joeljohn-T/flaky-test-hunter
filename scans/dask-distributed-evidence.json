@@ -1,0 +1,890 @@
+{
+  "repo": "dask/distributed",
+  "head": "402589d0c5e41e491b05a609320a66dd7e8dfc66",
+  "checked_at": "2026-12-04T18:51:01Z",
+  "rule": "marker at HEAD, or a flaky-worded issue/PR title or commit subject naming this test (whole-word function name; if a .py file is named it must be this test's file; if the issue body, PR diff or commit diff names test files, this test's file must be one)",
+  "flagged": 40,
+  "corroborated": 11,
+  "tests": [
+    {
+      "test_id": "distributed.tests.test_gc::test_gc_diagnosis_cpu_time",
+      "runs": 199,
+      "failures": 22,
+      "flip_commits": 7,
+      "failed_seconds": 552.6740000000002,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.07414855933400147,
+      "file": "distributed/tests/test_gc.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 7,
+      "loose_flaky_mentions": 1,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_scheduler::test_rebalance_dead_recipient",
+      "runs": 32,
+      "failures": 3,
+      "flip_commits": 3,
+      "failed_seconds": 0.34099999999999997,
+      "variants": [
+        "macos-latest-py315-test-ci-ci1"
+      ],
+      "severity": 0.032400962626319516,
+      "file": "distributed/tests/test_scheduler.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 0,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_steal::test_dont_steal_long_running_tasks",
+      "runs": 396,
+      "failures": 14,
+      "flip_commits": 3,
+      "failed_seconds": 420.784,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-ci1",
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.021173983242906782,
+      "file": "distributed/tests/test_steal.py",
+      "head_markers": [],
+      "flaky_issues": [
+        {
+          "number": 6197,
+          "title": "Fix flaky test_dont_steal_long_running_tasks",
+          "state": "closed",
+          "url": "https://github.com/dask/distributed/pull/6197",
+          "is_pr": true,
+          "created_at": "2022-04-25T18:40:48Z"
+        },
+        {
+          "number": 2218,
+          "title": "Fix intermittent failure for test_dont_steal_long_running_tasks",
+          "state": "closed",
+          "url": "https://github.com/dask/distributed/pull/2218",
+          "is_pr": true,
+          "created_at": "2018-08-29T14:03:57Z"
+        }
+      ],
+      "flaky_commits": [
+        {
+          "sha": "bd910f007c",
+          "message": "Fix flaky test_dont_steal_long_running_tasks (#6197)",
+          "date": "2022-04-26T11:39:28.000+02:00",
+          "url": "https://github.com/dask/distributed/commit/bd910f007c51f0e8d73943cbf53ab66ee0ffaac6"
+        },
+        {
+          "sha": "32c79ecba8",
+          "message": "Fix intermittent failure for test_dont_steal_long_running_tasks (#2218)",
+          "date": "2018-08-29T12:09:14.000-04:00",
+          "url": "https://github.com/dask/distributed/commit/32c79ecba86ca1673a4d40a395d429d92e643202"
+        }
+      ],
+      "other_issue_mentions": 2,
+      "loose_flaky_mentions": 1,
+      "corroborated": true
+    },
+    {
+      "test_id": "distributed.diagnostics.tests.test_scheduler_plugin::test_failing_sync_add_remove_worker",
+      "runs": 31,
+      "failures": 2,
+      "flip_commits": 2,
+      "failed_seconds": 0.2,
+      "variants": [
+        "macos-latest-py315-test-ci-notci1"
+      ],
+      "severity": 0.017874407775063144,
+      "file": "distributed/diagnostics/tests/test_scheduler_plugin.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 0,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_scheduler::test_delete_worker_data_bad_worker",
+      "runs": 32,
+      "failures": 2,
+      "flip_commits": 2,
+      "failed_seconds": 0.17099999999999999,
+      "variants": [
+        "macos-latest-py315-test-ci-ci1"
+      ],
+      "severity": 0.01731020319515724,
+      "file": "distributed/tests/test_scheduler.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 0,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.dashboard.tests.test_components::test_profile_time_plot",
+      "runs": 201,
+      "failures": 5,
+      "flip_commits": 2,
+      "failed_seconds": 0.015,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.010670974467623112,
+      "file": "distributed/dashboard/tests/test_components.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 1,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_spans::test_active_cpu_seconds_change_nthreads",
+      "runs": 29,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.196,
+      "variants": [
+        "macos-latest-py315-test-ci-notci1"
+      ],
+      "severity": 0.006113056614032264,
+      "file": "distributed/tests/test_spans.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 1,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_publish::test_datasets_getitem",
+      "runs": 30,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "macos-latest-py315-test-ci-notci1"
+      ],
+      "severity": 0.005908437994857381,
+      "file": "distributed/tests/test_publish.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 0,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.http.scheduler.tests.test_scheduler_http::test_prefix",
+      "runs": 31,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.842,
+      "variants": [
+        "macos-latest-py315-test-ci-notci1"
+      ],
+      "severity": 0.00571707408694444,
+      "file": "distributed/http/scheduler/tests/test_scheduler_http.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 0,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.shuffle.tests.test_rechunk::test_rechunk_with_fully_unknown_dimension[x3-chunks3]",
+      "runs": 31,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "macos-latest-py315-test-ci-notci1"
+      ],
+      "severity": 0.00571707408694444,
+      "file": "distributed/shuffle/tests/test_rechunk.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 1,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.shuffle.tests.test_shuffle::test_closed_input_only_worker_during_transfer",
+      "runs": 187,
+      "failures": 3,
+      "flip_commits": 1,
+      "failed_seconds": 150.865,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.00547063746260001,
+      "file": "distributed/shuffle/tests/test_shuffle.py",
+      "head_markers": [],
+      "flaky_issues": [
+        {
+          "number": 9405,
+          "title": "Fix flaky `test_closed_input_only_worker_during_transfer`",
+          "state": "closed",
+          "url": "https://github.com/dask/distributed/pull/9405",
+          "is_pr": true,
+          "created_at": "2026-11-25T14:27:57Z"
+        }
+      ],
+      "flaky_commits": [],
+      "other_issue_mentions": 4,
+      "loose_flaky_mentions": 1,
+      "corroborated": true
+    },
+    {
+      "test_id": "distributed.tests.test_client::test_threadsafe_compute",
+      "runs": 33,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "macos-latest-py315-test-ci-ci1"
+      ],
+      "severity": 0.005369272089651719,
+      "file": "distributed/tests/test_client.py",
+      "head_markers": [],
+      "flaky_issues": [
+        {
+          "number": 7336,
+          "title": "Flaky `distributed/tests/test_client.py::test_threadsafe_compute`",
+          "state": "open",
+          "url": "https://github.com/dask/distributed/issues/7336",
+          "is_pr": false,
+          "created_at": "2022-11-18T16:46:28Z"
+        }
+      ],
+      "flaky_commits": [],
+      "other_issue_mentions": 5,
+      "loose_flaky_mentions": 0,
+      "corroborated": true
+    },
+    {
+      "test_id": "distributed.dashboard.tests.test_worker_bokeh::test_routes",
+      "runs": 200,
+      "failures": 3,
+      "flip_commits": 1,
+      "failed_seconds": 4.132,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.005114145184492383,
+      "file": "distributed/dashboard/tests/test_worker_bokeh.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 1,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.http.scheduler.tests.test_scheduler_http::test_prometheus_collect_worker_states",
+      "runs": 195,
+      "failures": 2,
+      "flip_commits": 2,
+      "failed_seconds": 1.455,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0028171396519349632,
+      "file": "distributed/http/scheduler/tests/test_scheduler_http.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 1,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_stress::test_close_connections",
+      "runs": 198,
+      "failures": 2,
+      "flip_commits": 1,
+      "failed_seconds": 61.194,
+      "variants": [
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.002774388034610703,
+      "file": "distributed/tests/test_stress.py",
+      "head_markers": [],
+      "flaky_issues": [
+        {
+          "number": 8231,
+          "title": "Fix flaky test_close_connections",
+          "state": "closed",
+          "url": "https://github.com/dask/distributed/pull/8231",
+          "is_pr": true,
+          "created_at": "2023-10-03T20:12:34Z"
+        }
+      ],
+      "flaky_commits": [
+        {
+          "sha": "ebff4a514f",
+          "message": "Fix flaky test_close_connections (#8231)",
+          "date": "2023-10-04T11:05:43.000+01:00",
+          "url": "https://github.com/dask/distributed/commit/ebff4a514f9d208a183295f4921f066ae317df57"
+        }
+      ],
+      "other_issue_mentions": 6,
+      "loose_flaky_mentions": 0,
+      "corroborated": true
+    },
+    {
+      "test_id": "distributed.tests.test_batched::test_stress",
+      "runs": 199,
+      "failures": 2,
+      "flip_commits": 1,
+      "failed_seconds": 25.806,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0027604243911927527,
+      "file": "distributed/tests/test_batched.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 6,
+      "loose_flaky_mentions": 2,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_jupyter::test_shutdowns_cleanly",
+      "runs": 199,
+      "failures": 2,
+      "flip_commits": 1,
+      "failed_seconds": 42.016999999999996,
+      "variants": [
+        "ubuntu-24.04-arm-py313-test-ci-notci1"
+      ],
+      "severity": 0.0027604243911927527,
+      "file": "distributed/tests/test_jupyter.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 0,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.dashboard.tests.test_components::test_profile_time_plot_disabled",
+      "runs": 201,
+      "failures": 2,
+      "flip_commits": 2,
+      "failed_seconds": 0.006,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0027329145816828567,
+      "file": "distributed/dashboard/tests/test_components.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 1,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.deploy.tests.test_subprocess::test_subprocess_cluster_does_not_depend_on_logging",
+      "runs": 226,
+      "failures": 2,
+      "flip_commits": 2,
+      "failed_seconds": 5.468,
+      "variants": [
+        "macos-latest-py315-test-ci-notci1",
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0024301812332489575,
+      "file": "distributed/deploy/tests/test_subprocess.py",
+      "head_markers": [],
+      "flaky_issues": [
+        {
+          "number": 8417,
+          "title": "Fix flaky test_subprocess_cluster_does_not_depend_on_logging",
+          "state": "closed",
+          "url": "https://github.com/dask/distributed/pull/8417",
+          "is_pr": true,
+          "created_at": "2023-12-15T17:09:58Z"
+        },
+        {
+          "number": 8413,
+          "title": "Fix flaky test_subprocess_cluster_does_not_depend_on_logging",
+          "state": "closed",
+          "url": "https://github.com/dask/distributed/pull/8413",
+          "is_pr": true,
+          "created_at": "2023-12-14T17:25:25Z"
+        }
+      ],
+      "flaky_commits": [
+        {
+          "sha": "415d4fa504",
+          "message": "Fix flaky test_subprocess_cluster_does_not_depend_on_logging (#8417)",
+          "date": "2023-12-18T09:52:47.000Z",
+          "url": "https://github.com/dask/distributed/commit/415d4fa5048edb49d0523caa33269b34bcb4eca1"
+        }
+      ],
+      "other_issue_mentions": 4,
+      "loose_flaky_mentions": 0,
+      "corroborated": true
+    },
+    {
+      "test_id": "distributed.dashboard.tests.test_scheduler_bokeh::test_simple",
+      "runs": 186,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0009496635866061408,
+      "file": "distributed/dashboard/tests/test_scheduler_bokeh.py",
+      "head_markers": [
+        "pytest.mark.xfail(\n    sys.platform == \"win32\", reason=\"Very flaky on Windows CI\", strict=False\n)"
+      ],
+      "flaky_issues": [
+        {
+          "number": 6843,
+          "title": "Flaky `distributed/dashboard/tests/test_scheduler_bokeh.py::test_simple`",
+          "state": "open",
+          "url": "https://github.com/dask/distributed/issues/6843",
+          "is_pr": false,
+          "created_at": "2022-08-05T22:42:45Z"
+        }
+      ],
+      "flaky_commits": [],
+      "other_issue_mentions": 23,
+      "loose_flaky_mentions": 5,
+      "corroborated": true
+    },
+    {
+      "test_id": "distributed.shuffle.tests.test_shuffle::test_closed_worker_during_unpack",
+      "runs": 187,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 60.041,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0009445818095611407,
+      "file": "distributed/shuffle/tests/test_shuffle.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 2,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.deploy.tests.test_subprocess::test_basic",
+      "runs": 195,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 2.086,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.000905805133662179,
+      "file": "distributed/deploy/tests/test_subprocess.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 24,
+      "loose_flaky_mentions": 2,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.cli.tests.test_dask_scheduler::test_multiple_workers_2",
+      "runs": 197,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 30.822,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008966033639121092,
+      "file": "distributed/cli/tests/test_dask_scheduler.py",
+      "head_markers": [],
+      "flaky_issues": [
+        {
+          "number": 6755,
+          "title": "Flaky `test_multiple_workers_2`",
+          "state": "closed",
+          "url": "https://github.com/dask/distributed/issues/6755",
+          "is_pr": false,
+          "created_at": "2022-07-20T19:32:25Z"
+        }
+      ],
+      "flaky_commits": [],
+      "other_issue_mentions": 2,
+      "loose_flaky_mentions": 0,
+      "corroborated": true
+    },
+    {
+      "test_id": "distributed.cli.tests.test_dask_worker::test_dashboard_non_standard_ports",
+      "runs": 197,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 2.935,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008966033639121092,
+      "file": "distributed/cli/tests/test_dask_worker.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 23,
+      "loose_flaky_mentions": 4,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.cli.tests.test_tls_cli::test_nanny",
+      "runs": 197,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.564,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008966033639121092,
+      "file": "distributed/cli/tests/test_tls_cli.py",
+      "head_markers": [],
+      "flaky_issues": [
+        {
+          "number": 6764,
+          "title": "Flaky `test_nanny`",
+          "state": "closed",
+          "url": "https://github.com/dask/distributed/issues/6764",
+          "is_pr": false,
+          "created_at": "2022-07-20T20:01:39Z"
+        }
+      ],
+      "flaky_commits": [],
+      "other_issue_mentions": 10,
+      "loose_flaky_mentions": 1,
+      "corroborated": true
+    },
+    {
+      "test_id": "distributed.cli.tests.test_tls_cli::test_separate_key_cert",
+      "runs": 197,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.106,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008966033639121092,
+      "file": "distributed/cli/tests/test_tls_cli.py",
+      "head_markers": [],
+      "flaky_issues": [
+        {
+          "number": 6765,
+          "title": "Flaky `test_separate_key_cert`",
+          "state": "closed",
+          "url": "https://github.com/dask/distributed/issues/6765",
+          "is_pr": false,
+          "created_at": "2022-07-20T20:23:25Z"
+        }
+      ],
+      "flaky_commits": [],
+      "other_issue_mentions": 2,
+      "loose_flaky_mentions": 0,
+      "corroborated": true
+    },
+    {
+      "test_id": "distributed.cli.tests.test_tls_cli::test_use_config_file",
+      "runs": 197,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.613,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008966033639121092,
+      "file": "distributed/cli/tests/test_tls_cli.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 2,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.dashboard.tests.test_scheduler_bokeh::test_https_support",
+      "runs": 197,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008966033639121092,
+      "file": "distributed/dashboard/tests/test_scheduler_bokeh.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 2,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_scheduler::test_memory",
+      "runs": 198,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 14.98,
+      "variants": [
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.0008920722330250877,
+      "file": "distributed/tests/test_scheduler.py",
+      "head_markers": [],
+      "flaky_issues": [
+        {
+          "number": 9404,
+          "title": "Reduce flakiness in `test_memory`",
+          "state": "closed",
+          "url": "https://github.com/dask/distributed/pull/9404",
+          "is_pr": true,
+          "created_at": "2026-11-25T10:40:22Z"
+        }
+      ],
+      "flaky_commits": [
+        {
+          "sha": "808631cff9",
+          "message": "Reduce flakiness in `test_memory` (#9404)",
+          "date": "2026-11-25T12:37:55.000Z",
+          "url": "https://github.com/dask/distributed/commit/808631cff9f343f4897a7a59a38ed73c794736dc"
+        }
+      ],
+      "other_issue_mentions": 18,
+      "loose_flaky_mentions": 0,
+      "corroborated": true
+    },
+    {
+      "test_id": "distributed.tests.test_scheduler::test_restart_waits_for_new_workers",
+      "runs": 198,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 60.369,
+      "variants": [
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.0008920722330250877,
+      "file": "distributed/tests/test_scheduler.py",
+      "head_markers": [],
+      "flaky_issues": [
+        {
+          "number": 8573,
+          "title": "Fix flaky test_restart_waits_for_new_workers",
+          "state": "closed",
+          "url": "https://github.com/dask/distributed/pull/8573",
+          "is_pr": true,
+          "created_at": "2024-03-11T22:31:07Z"
+        }
+      ],
+      "flaky_commits": [
+        {
+          "sha": "54ed6a1290",
+          "message": "Fix flaky test_restart_waits_for_new_workers (#8573)",
+          "date": "2024-03-12T12:55:19.000Z",
+          "url": "https://github.com/dask/distributed/commit/54ed6a1290aea637e4ae2260fcfb6c988c1cd971"
+        }
+      ],
+      "other_issue_mentions": 2,
+      "loose_flaky_mentions": 0,
+      "corroborated": true
+    },
+    {
+      "test_id": "distributed.tests.test_steal::test_dont_steal_fast_tasks_compute_time",
+      "runs": 198,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.106,
+      "variants": [
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.0008920722330250877,
+      "file": "distributed/tests/test_steal.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 3,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_worker::test_statistical_profiling_cycle",
+      "runs": 198,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.87,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.0008920722330250877,
+      "file": "distributed/tests/test_worker.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 4,
+      "loose_flaky_mentions": 1,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_client::test_computation_object_code_client_submit_dict_comp",
+      "runs": 199,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.506,
+      "variants": [
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.000887586669487734,
+      "file": "distributed/tests/test_client.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 1,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_failed_workers::test_restart_sync",
+      "runs": 199,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "windows-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.000887586669487734,
+      "file": "distributed/tests/test_failed_workers.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 2,
+      "loose_flaky_mentions": 1,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_nanny::test_lifetime",
+      "runs": 199,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "ubuntu-latest-py313-test-ci-ci1"
+      ],
+      "severity": 0.000887586669487734,
+      "file": "distributed/tests/test_nanny.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 6,
+      "loose_flaky_mentions": 2,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_spans::test_active_cpu_seconds_trivial",
+      "runs": 199,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.683,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.000887586669487734,
+      "file": "distributed/tests/test_spans.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 1,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.tests.test_tls_functional::test_work_stealing",
+      "runs": 199,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "ubuntu-24.04-arm-py313-test-ci-notci1"
+      ],
+      "severity": 0.000887586669487734,
+      "file": "distributed/tests/test_tls_functional.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 3,
+      "loose_flaky_mentions": 1,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.cli.tests.test_tls_cli::test_sni",
+      "runs": 200,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.409,
+      "variants": [
+        "ubuntu-24.04-arm-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008831459893662051,
+      "file": "distributed/cli/tests/test_tls_cli.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 1,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.deploy.tests.test_adaptive::test_min_max",
+      "runs": 200,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 1.582,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008831459893662051,
+      "file": "distributed/deploy/tests/test_adaptive.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 0,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    },
+    {
+      "test_id": "distributed.protocol.tests.test_serialize::test_serialize_list_compress",
+      "runs": 200,
+      "failures": 1,
+      "flip_commits": 1,
+      "failed_seconds": 0.0,
+      "variants": [
+        "windows-latest-py313-test-ci-notci1"
+      ],
+      "severity": 0.0008831459893662051,
+      "file": "distributed/protocol/tests/test_serialize.py",
+      "head_markers": [],
+      "flaky_issues": [],
+      "flaky_commits": [],
+      "other_issue_mentions": 2,
+      "loose_flaky_mentions": 0,
+      "corroborated": false
+    }
+  ]
+}

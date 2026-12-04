@@ -34,6 +34,72 @@ At the quarantine threshold, precision is **1.000** and recall **0.667** in ever
 No stable test (0/150) or real regression (0/20) was ever flagged. See *Limitations* below for
 what the remaining false positives are.
 
+## Real-world scan: dask/distributed
+
+The benchmark has ground truth; a real project does not. So I ran the unchanged detector over
+the CI history of [dask/distributed](https://github.com/dask/distributed), a large async
+codebase with a well-known flaky-test problem, and then checked each flagged test against what
+the project's own maintainers say about it. Nothing was posted to that repository.
+
+**What was scanned** (`scripts/backfill.py`, scanned 2026-12-04; data in
+[`scans/dask-distributed.json`](scans/dask-distributed.json)):
+
+| | |
+|---|---|
+| Workflow | `tests.yaml`, runs from 2026-09-05 to 2026-12-04 |
+| Runs | 204 runs / 211 run attempts (181 nightly scheduled runs, 7 re-run attempts) on 22 commits |
+| Same code, many runs | main sat on commit `dc182bd` while the nightly schedule ran it **153 times** |
+| Matrix legs | 8 of 48: py3.13 on ubuntu, ubuntu-arm and windows, py3.15 on macOS, both test partitions |
+| Results | 2,579,688 test results, 4,195 distinct tests, 118 failures |
+
+**Found:** 64 tests failed at least once. **40** both passed and failed on the same commit
+in the same matrix leg and were flagged; they account for 92 of the 118 failures. One attempt
+was excluded as an outage burst. **3** are above the quarantine threshold:
+
+| Test | Failed / runs | Commits with a flip | Leg | Upstream says flaky? |
+|---|---|---|---|---|
+| `test_gc.py::test_gc_diagnosis_cpu_time` | 22 / 199 | 7 | windows | no record found |
+| `test_scheduler.py::test_rebalance_dead_recipient` | 3 / 32 | 3 | macOS | no record found |
+| `test_steal.py::test_dont_steal_long_running_tasks` | 14 / 396 | 3 | ubuntu, windows | yes: fixed as flaky in [#2218](https://github.com/dask/distributed/pull/2218) and [#6197](https://github.com/dask/distributed/pull/6197), still flaky |
+
+**Upstream evidence** (`scripts/upstream_evidence.py`, details in
+[`scans/dask-distributed-evidence.json`](scans/dask-distributed-evidence.json)):
+**11 of the 40** flagged tests are already treated as flaky by the dask maintainers.
+A test counts only if its source carries a flaky marker, or an issue, PR or commit that says
+flaky/flake/intermittent names *this* test. A same-named test in another file does not count,
+and neither does a catch-all issue. Examples: `test_closed_input_only_worker_during_transfer` and
+`test_memory` were fixed as flaky upstream on 2026-11-25
+([#9405](https://github.com/dask/distributed/pull/9405), [#9404](https://github.com/dask/distributed/pull/9404));
+every failure the scan saw happened before that, in September and October. `test_scheduler_bokeh.py::test_simple`
+carries `xfail(reason="Very flaky on Windows CI")`. Seven others have "Fix flaky …" or
+"Flaky `…`" issues or PRs.
+
+**How to read this honestly:**
+
+- **11/40 is not precision.** "No record found" does not mean a test is stable: the other 29
+  all passed and failed on identical code, which is the definition of flaky used here. It means
+  nobody has filed them, and 2 of the top 3 are in that group.
+- **Most flagged tests failed once or twice** in about 200 runs. They are real flips, but with
+  severities around 0.001 they are reported and never quarantined.
+- **Tests dask already marks `@pytest.mark.flaky` are retried in-run** by pytest-rerunfailures,
+  so they mostly look green in JUnit and are under-counted here.
+- **8 of 48 legs and only commits run more than once** were scanned, to fit about 2.6M rows on a
+  laptop (the full matrix would be about 36M rows, about 22 GB). Same-commit flips can only
+  appear on commits run more than once.
+
+Reproduce (needs a GitHub token with public read access; nothing is written upstream):
+
+```bash
+docker compose run --rm -e GH_TOKEN -v "$PWD/scripts:/srv/scripts" -v "$PWD/scans:/srv/scans" api \
+  python -m scripts.backfill dask/distributed --workflow tests.yaml --since 2026-09-05 --repeated-only \
+  --artifact-pattern '^((ubuntu-latest|ubuntu-24\.04-arm|windows-latest)-py313|macos-latest-py315)-test-ci-(not)?ci1$' \
+  --out scans/dask-distributed.json
+docker compose run --rm -e GH_TOKEN -v "$PWD/scripts:/srv/scripts" -v "$PWD/scans:/srv/scans" api \
+  python -m scripts.upstream_evidence scans/dask-distributed.json --out scans/dask-distributed-evidence.json
+```
+
+Artifacts expire after about 90 days, so a later run covers a later window.
+
 ## What it does
 
 | Feature | Where |
@@ -47,6 +113,7 @@ what the remaining false positives are.
 | Outage-burst filter: groups of tests that fail together and all recover on re-run are not counted as flaky | `app/db.py` |
 | Dashboard: flake rate, CI time wasted, ranked flaky tests, quarantine status | `/dashboard`, `/api/summary?repo=owner/name` |
 | Seeded benchmark measuring precision and recall | `benchmark/` |
+| Backfill any public repo's CI history, and check findings against upstream issues/commits | `scripts/` |
 
 **Metric definitions.** A failed run attempt is *flaky-only* when every test that failed in
 it is a known flake. *Flake rate* is flaky-only attempts divided by all attempts. *CI time
