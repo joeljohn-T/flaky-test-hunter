@@ -13,6 +13,9 @@ GITHUB_API = os.getenv("GITHUB_API", "https://api.github.com")
 # Stats thresholds
 MIN_RUNS_FOR_FLAKE = int(os.getenv("MIN_RUNS_FOR_FLAKE", "5"))
 QUARANTINE_MIN_LOWER_BOUND = float(os.getenv("QUARANTINE_MIN_LOWER_BOUND", "0.02"))
+# A run attempt where at least this many tests failed and all of them passed on a re-run of the
+# same commit is treated as an infrastructure outage, not flakiness. 0 disables.
+OUTAGE_MIN_FAILURES = int(os.getenv("OUTAGE_MIN_FAILURES", "3"))
 
 # Which workflow artifacts to search for JUnit XML (regex on the artifact name), and size caps.
 ARTIFACT_NAME_PATTERN = os.getenv("ARTIFACT_NAME_PATTERN", r"(?i)junit|xunit|test|report|result|surefire")

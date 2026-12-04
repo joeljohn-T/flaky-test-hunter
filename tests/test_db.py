@@ -54,3 +54,47 @@ def test_matrix_platform_bug_is_not_flaky_and_only_flaky_legs_are_counted(repo, 
     (f,) = flaky_tests(repo)
     assert f["test_id"] == "m::flaky"
     assert (f["runs"], f["failures"], f["variants"]) == (3, 1, ["junit-linux"])
+
+
+def _outage_history(cur, repo):
+    """c1: an outage on attempt 1 fails o1..o4 (and the flake), all pass on attempt 2.
+    c2..c4: the flake fails once more on its own and recovers; nothing else fails."""
+    tests = ["m::o1", "m::o2", "m::o3", "m::o4", "m::flake", "m::stable"]
+    plan = {  # (run_id, attempt, sha) -> failing tests
+        (1, 1, "c1"): {"m::o1", "m::o2", "m::o3", "m::o4", "m::flake"}, (1, 2, "c1"): set(),
+        (2, 1, "c2"): {"m::flake"}, (2, 2, "c2"): set(),
+        (3, 1, "c3"): set(), (4, 1, "c4"): set(),
+    }
+    for (run_id, att, sha), failing in plan.items():
+        db.insert_results(cur, repo, run_id, att, sha, "main",
+                          [TestCase(t, "failed" if t in failing else "passed", 1.0) for t in tests])
+
+
+def test_outage_burst_is_excluded_but_real_flake_still_found(repo, monkeypatch):
+    monkeypatch.setattr(config, "MIN_RUNS_FOR_FLAKE", 2)
+    monkeypatch.setattr(config, "OUTAGE_MIN_FAILURES", 3)
+    with db.connect() as conn, conn.cursor() as cur:
+        _outage_history(cur, repo)
+        cur.execute(db.BURST_COUNT_QUERY, {"repo": repo, "burst_min": 3})
+        assert cur.fetchone()[0] == 1
+    (f,) = flaky_tests(repo)
+    # The outage attempt is excluded entirely, so the flake has 5 runs with 1 failure.
+    assert (f["test_id"], f["runs"], f["failures"], f["flip_commits"]) == ("m::flake", 5, 1, 1)
+
+
+def test_outage_filter_disabled_reports_old_behaviour(repo, monkeypatch):
+    monkeypatch.setattr(config, "MIN_RUNS_FOR_FLAKE", 2)
+    monkeypatch.setattr(config, "OUTAGE_MIN_FAILURES", 0)
+    with db.connect() as conn, conn.cursor() as cur:
+        _outage_history(cur, repo)
+    assert {f["test_id"] for f in flaky_tests(repo)} == {"m::o1", "m::o2", "m::o3", "m::o4", "m::flake"}
+
+
+def test_failures_that_do_not_recover_are_not_an_outage(repo, monkeypatch):
+    monkeypatch.setattr(config, "MIN_RUNS_FOR_FLAKE", 2)
+    with db.connect() as conn, conn.cursor() as cur:
+        for att in (1, 2):  # a real regression: 3 tests fail on both attempts
+            db.insert_results(cur, repo, 1, att, "c1", "main",
+                              [TestCase(f"m::r{i}", "failed", 1.0) for i in range(3)])
+        cur.execute(db.BURST_COUNT_QUERY, {"repo": repo, "burst_min": 3})
+        assert cur.fetchone()[0] == 0

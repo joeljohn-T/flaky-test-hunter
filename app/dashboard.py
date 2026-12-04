@@ -69,7 +69,11 @@ def render(repos: list[str], s: dict | None) -> str:
             '<th class="n">Time in failures</th><th>Status</th></tr></thead><tbody>'
             + (rows or '<tr><td colspan="7" class="empty">No flaky tests detected yet.</td></tr>')
             + "</tbody></table>")
-        body = f'<div class="tiles">{tile_html}</div><h2 style="font-size:16px">Flaky tests, most severe first</h2>{table}'
+        note = (f'<p class="muted" style="font-size:13px">{s["outage_attempts_excluded"]} run attempt(s) '
+                'looked like infrastructure outages (several tests failed together and all passed on '
+                're-run) and were left out of these statistics.</p>') if s["outage_attempts_excluded"] else ""
+        body = (f'<div class="tiles">{tile_html}</div><h2 style="font-size:16px">Flaky tests, most severe first</h2>'
+                f'{table}{note}')
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Flaky Test Hunter</title>
 <style>{CSS}</style></head><body><main><h1>Flaky Test Hunter</h1>

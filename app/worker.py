@@ -90,7 +90,7 @@ def _process(payload: dict) -> dict:
 
 def flaky_tests(repo: str) -> list[dict]:
     with db.connect() as conn, conn.cursor() as cur:
-        cur.execute(db.FLAKY_QUERY, {"repo": repo})
+        cur.execute(db.FLAKY_QUERY, {"repo": repo, "burst_min": config.OUTAGE_MIN_FAILURES})
         rows = cur.fetchall()
     out = []
     for test_id, runs, failures, flips, failed_s, variants in rows:

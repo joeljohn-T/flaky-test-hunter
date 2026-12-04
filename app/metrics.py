@@ -1,5 +1,5 @@
 """Repo-level numbers for the dashboard. Everything is computed from stored CI history."""
-from . import db
+from . import config, db
 from .worker import flaky_tests
 
 
@@ -22,6 +22,8 @@ def summary(repo: str) -> dict:
         quarantined = dict(cur.fetchall())
         cur.execute("SELECT COUNT(DISTINCT test_id) FROM test_results WHERE repo=%s", (repo,))
         (tests_seen,) = cur.fetchone()
+        cur.execute(db.BURST_COUNT_QUERY, {"repo": repo, "burst_min": config.OUTAGE_MIN_FAILURES})
+        (outage_attempts,) = cur.fetchone()
 
     # A failed run attempt is "flaky-only" when every test that failed in it is a known flake:
     # the time it took was wasted, because a re-run is what fixes it.
@@ -41,4 +43,5 @@ def summary(repo: str) -> dict:
         "ci_seconds_wasted": float(sum(r[2] or 0 for r in flaky_only)),
         "flaky_tests": flaky,
         "quarantined": len(quarantined),
+        "outage_attempts_excluded": outage_attempts,
     }

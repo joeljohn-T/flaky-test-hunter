@@ -22,10 +22,17 @@ two deliberately flaky tests (failing 30% and 10% of the time) and two stable on
 
 ![Dashboard](docs/dashboard.png)
 
-**Benchmark** (seeded, 5 seeds, real pytest executions, [full results](benchmark/results.md)):
-detection recall **0.911** and precision **0.672**; at the quarantine threshold, precision
-**1.000** and recall **0.667**. Every false positive came from a simulated CI outage (see
-*Known limitation* below). No stable test or real regression was ever flagged.
+**Benchmark** (seeded, 5 seeds, about 500 real pytest executions per configuration):
+
+| Configuration | Precision | Recall | Outage-hit tests wrongly flagged |
+|---|---|---|---|
+| Same-commit flip detection only ([results](benchmark/results_before_outage_filter.md)) | 0.672 | 0.911 | 20 / 20 |
+| **+ outage-burst filter (default)** ([results](benchmark/results.md)) | **0.911** | **0.911** | **4 / 20** |
+| + filter, outages hitting only 2 tests ([results](benchmark/results_outage_2_tests.md)) | 0.872 | 0.911 | 6 / 10 |
+
+At the quarantine threshold, precision is **1.000** and recall **0.667** in every configuration.
+No stable test (0/150) or real regression (0/20) was ever flagged. See *Limitations* below for
+what the remaining false positives are.
 
 ## What it does
 
@@ -37,6 +44,7 @@ detection recall **0.911** and precision **0.672**; at the quarantine threshold,
 | JUnit ingestion from the run's `junit-<run_attempt>` artifact | `app/github.py`, `app/junit.py` |
 | One PR comment per PR, updated on each run, listing which failures are known flakes | `app/worker.py` |
 | Quarantine PR that adds `@pytest.mark.skip(reason=...)` to the exact test (AST based, handles classes, parametrized ids, existing decorators, missing `import pytest`, CRLF) | `app/quarantine.py` |
+| Outage-burst filter: groups of tests that fail together and all recover on re-run are not counted as flaky | `app/db.py` |
 | Dashboard: flake rate, CI time wasted, ranked flaky tests, quarantine status | `/dashboard`, `/api/summary?repo=owner/name` |
 | Seeded benchmark measuring precision and recall | `benchmark/` |
 
@@ -137,10 +145,30 @@ real pytest over a simulated commit history, re-running failed commits as a deve
 and ingests and detects with the production code. Latest measured results:
 [`benchmark/results.md`](benchmark/results.md).
 
-**Known limitation, measured by the benchmark:** an infrastructure outage that fails several
-tests at once and then passes on re-run looks exactly like flakiness to same-commit flip
-detection, so those tests get flagged. With the default threshold their Wilson lower bound
-stays below the quarantine line, so they are reported but not quarantined.
+### Outage filter and its limitations
+
+An infrastructure outage (network, runner, a service being down) that fails several tests at once,
+followed by a green re-run, looks exactly like flakiness to same-commit flip detection. So the
+detector treats a run attempt as an **outage burst** when at least `OUTAGE_MIN_FAILURES` tests
+(default 3) failed in it **and every one of them passed on another run of the same commit**.
+Burst attempts are left out of the flaky-test statistics, and the dashboard shows how many were
+excluded. A real flaky test is still found through its other, independent failures: recall did not
+drop in the benchmark. Tests that keep failing on re-run are a real bug, never a burst.
+
+What it does not catch, measured by the benchmark:
+
+- **A burst where something else also keeps failing.** In seed 2, an outage commit also had a
+  50%-flaky test that failed on all three attempts. Because not every failure recovered, the
+  attempt was not recognised as an outage, and the four outage tests were flagged. These are the
+  4 remaining false positives.
+- **Outages that break fewer tests than the threshold.** With 2-test outages, 6 of 10 outage-hit
+  tests were flagged. The other 4 were caught only because flaky tests happened to fail in the
+  same attempt and pushed it over the threshold.
+- **The benchmark's outage model is the one the filter was designed for**, so the improvement is an
+  upper bound. Real outages look messier.
+
+None of the outage false positives were quarantined: their Wilson lower bound stays below the
+quarantine threshold, so they are reported but never skipped.
 
 ## Operations
 

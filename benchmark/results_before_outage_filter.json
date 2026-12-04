@@ -1,0 +1,948 @@
+{
+  "args": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "commits": 40,
+    "max_attempts": 3,
+    "keep": false,
+    "out": "/srv/benchmark"
+  },
+  "results": [
+    {
+      "seed": 1,
+      "commits": 40,
+      "pytest_executions": 102,
+      "detected": {
+        "tp": 8,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.8888888888888888,
+        "false_positives": [
+          "test_outage_0",
+          "test_outage_1",
+          "test_outage_2",
+          "test_outage_3"
+        ],
+        "missed": [
+          "test_flaky_0_p01"
+        ]
+      },
+      "quarantined": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "false_positives": [],
+        "missed": [
+          "test_flaky_0_p01",
+          "test_flaky_1_p02",
+          "test_flaky_3_p05"
+        ]
+      },
+      "per_test": {
+        "test_flaky_0_p01": {
+          "kind": "flaky",
+          "rate": 0.01,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_flaky_1_p02": {
+          "kind": "flaky",
+          "rate": 0.02,
+          "detected": true,
+          "quarantined": false,
+          "runs": 102,
+          "failures": 4,
+          "flip_commits": 4,
+          "severity": 0.015353823095438892
+        },
+        "test_flaky_2_p05": {
+          "kind": "flaky",
+          "rate": 0.05,
+          "detected": true,
+          "quarantined": true,
+          "runs": 102,
+          "failures": 8,
+          "flip_commits": 8,
+          "severity": 0.04027620360068293
+        },
+        "test_flaky_3_p05": {
+          "kind": "flaky",
+          "rate": 0.05,
+          "detected": true,
+          "quarantined": false,
+          "runs": 102,
+          "failures": 3,
+          "flip_commits": 3,
+          "severity": 0.010052266068000587
+        },
+        "test_flaky_4_p10": {
+          "kind": "flaky",
+          "rate": 0.1,
+          "detected": true,
+          "quarantined": true,
+          "runs": 102,
+          "failures": 11,
+          "flip_commits": 11,
+          "severity": 0.06129256592914277
+        },
+        "test_flaky_5_p10": {
+          "kind": "flaky",
+          "rate": 0.1,
+          "detected": true,
+          "quarantined": true,
+          "runs": 102,
+          "failures": 10,
+          "flip_commits": 10,
+          "severity": 0.05412743684309119
+        },
+        "test_flaky_6_p20": {
+          "kind": "flaky",
+          "rate": 0.2,
+          "detected": true,
+          "quarantined": true,
+          "runs": 102,
+          "failures": 23,
+          "flip_commits": 19,
+          "severity": 0.1552158384389292
+        },
+        "test_flaky_7_p30": {
+          "kind": "flaky",
+          "rate": 0.3,
+          "detected": true,
+          "quarantined": true,
+          "runs": 102,
+          "failures": 28,
+          "flip_commits": 23,
+          "severity": 0.19728083290685014
+        },
+        "test_flaky_8_p50": {
+          "kind": "flaky",
+          "rate": 0.5,
+          "detected": true,
+          "quarantined": true,
+          "runs": 102,
+          "failures": 55,
+          "flip_commits": 23,
+          "severity": 0.4428178811663944
+        },
+        "test_regression_0": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_1": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_2": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_3": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_outage_0": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 102,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.0053936391253454315
+        },
+        "test_outage_1": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 102,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.0053936391253454315
+        },
+        "test_outage_2": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 102,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.0053936391253454315
+        },
+        "test_outage_3": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 102,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.0053936391253454315
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "commits": 40,
+      "pytest_executions": 103,
+      "detected": {
+        "tp": 8,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.8888888888888888,
+        "false_positives": [
+          "test_outage_0",
+          "test_outage_1",
+          "test_outage_2",
+          "test_outage_3"
+        ],
+        "missed": [
+          "test_flaky_0_p01"
+        ]
+      },
+      "quarantined": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.7777777777777778,
+        "false_positives": [],
+        "missed": [
+          "test_flaky_0_p01",
+          "test_flaky_1_p02"
+        ]
+      },
+      "per_test": {
+        "test_flaky_0_p01": {
+          "kind": "flaky",
+          "rate": 0.01,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_flaky_1_p02": {
+          "kind": "flaky",
+          "rate": 0.02,
+          "detected": true,
+          "quarantined": false,
+          "runs": 103,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005341113332198463
+        },
+        "test_flaky_2_p05": {
+          "kind": "flaky",
+          "rate": 0.05,
+          "detected": true,
+          "quarantined": true,
+          "runs": 103,
+          "failures": 9,
+          "flip_commits": 9,
+          "severity": 0.04665069238646754
+        },
+        "test_flaky_3_p05": {
+          "kind": "flaky",
+          "rate": 0.05,
+          "detected": true,
+          "quarantined": true,
+          "runs": 103,
+          "failures": 5,
+          "flip_commits": 5,
+          "severity": 0.020910505724241024
+        },
+        "test_flaky_4_p10": {
+          "kind": "flaky",
+          "rate": 0.1,
+          "detected": true,
+          "quarantined": true,
+          "runs": 103,
+          "failures": 8,
+          "flip_commits": 7,
+          "severity": 0.03987987936847962
+        },
+        "test_flaky_5_p10": {
+          "kind": "flaky",
+          "rate": 0.1,
+          "detected": true,
+          "quarantined": true,
+          "runs": 103,
+          "failures": 15,
+          "flip_commits": 14,
+          "severity": 0.09028388487703763
+        },
+        "test_flaky_6_p20": {
+          "kind": "flaky",
+          "rate": 0.2,
+          "detected": true,
+          "quarantined": true,
+          "runs": 103,
+          "failures": 27,
+          "flip_commits": 22,
+          "severity": 0.18685666753807445
+        },
+        "test_flaky_7_p30": {
+          "kind": "flaky",
+          "rate": 0.3,
+          "detected": true,
+          "quarantined": true,
+          "runs": 103,
+          "failures": 27,
+          "flip_commits": 20,
+          "severity": 0.18685666753807445
+        },
+        "test_flaky_8_p50": {
+          "kind": "flaky",
+          "rate": 0.5,
+          "detected": true,
+          "quarantined": true,
+          "runs": 103,
+          "failures": 55,
+          "flip_commits": 26,
+          "severity": 0.4381597104528459
+        },
+        "test_regression_0": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_1": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_2": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_3": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_outage_0": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 103,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005341113332198463
+        },
+        "test_outage_1": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 103,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005341113332198463
+        },
+        "test_outage_2": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 103,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005341113332198463
+        },
+        "test_outage_3": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 103,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005341113332198463
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "commits": 40,
+      "pytest_executions": 101,
+      "detected": {
+        "tp": 9,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.6923076923076923,
+        "recall": 1.0,
+        "false_positives": [
+          "test_outage_0",
+          "test_outage_1",
+          "test_outage_2",
+          "test_outage_3"
+        ],
+        "missed": []
+      },
+      "quarantined": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.5555555555555556,
+        "false_positives": [],
+        "missed": [
+          "test_flaky_0_p01",
+          "test_flaky_1_p02",
+          "test_flaky_2_p05",
+          "test_flaky_3_p05"
+        ]
+      },
+      "per_test": {
+        "test_flaky_0_p01": {
+          "kind": "flaky",
+          "rate": 0.01,
+          "detected": true,
+          "quarantined": false,
+          "runs": 101,
+          "failures": 1,
+          "flip_commits": 1,
+          "severity": 0.0017498662017618471
+        },
+        "test_flaky_1_p02": {
+          "kind": "flaky",
+          "rate": 0.02,
+          "detected": true,
+          "quarantined": false,
+          "runs": 101,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005447208292721677
+        },
+        "test_flaky_2_p05": {
+          "kind": "flaky",
+          "rate": 0.05,
+          "detected": true,
+          "quarantined": false,
+          "runs": 101,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005447208292721677
+        },
+        "test_flaky_3_p05": {
+          "kind": "flaky",
+          "rate": 0.05,
+          "detected": true,
+          "quarantined": false,
+          "runs": 101,
+          "failures": 4,
+          "flip_commits": 4,
+          "severity": 0.015506895291526043
+        },
+        "test_flaky_4_p10": {
+          "kind": "flaky",
+          "rate": 0.1,
+          "detected": true,
+          "quarantined": true,
+          "runs": 101,
+          "failures": 13,
+          "flip_commits": 10,
+          "severity": 0.07678641606600466
+        },
+        "test_flaky_5_p10": {
+          "kind": "flaky",
+          "rate": 0.1,
+          "detected": true,
+          "quarantined": true,
+          "runs": 101,
+          "failures": 15,
+          "flip_commits": 14,
+          "severity": 0.092115201386504
+        },
+        "test_flaky_6_p20": {
+          "kind": "flaky",
+          "rate": 0.2,
+          "detected": true,
+          "quarantined": true,
+          "runs": 101,
+          "failures": 20,
+          "flip_commits": 16,
+          "severity": 0.13200401398360054
+        },
+        "test_flaky_7_p30": {
+          "kind": "flaky",
+          "rate": 0.3,
+          "detected": true,
+          "quarantined": true,
+          "runs": 101,
+          "failures": 28,
+          "flip_commits": 21,
+          "severity": 0.1993169020819432
+        },
+        "test_flaky_8_p50": {
+          "kind": "flaky",
+          "rate": 0.5,
+          "detected": true,
+          "quarantined": true,
+          "runs": 101,
+          "failures": 55,
+          "flip_commits": 22,
+          "severity": 0.44757823482693293
+        },
+        "test_regression_0": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_1": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_2": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_3": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_outage_0": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 101,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005447208292721677
+        },
+        "test_outage_1": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 101,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005447208292721677
+        },
+        "test_outage_2": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 101,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005447208292721677
+        },
+        "test_outage_3": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 101,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005447208292721677
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "commits": 40,
+      "pytest_executions": 99,
+      "detected": {
+        "tp": 9,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.6923076923076923,
+        "recall": 1.0,
+        "false_positives": [
+          "test_outage_0",
+          "test_outage_1",
+          "test_outage_2",
+          "test_outage_3"
+        ],
+        "missed": []
+      },
+      "quarantined": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.7777777777777778,
+        "false_positives": [],
+        "missed": [
+          "test_flaky_0_p01",
+          "test_flaky_1_p02"
+        ]
+      },
+      "per_test": {
+        "test_flaky_0_p01": {
+          "kind": "flaky",
+          "rate": 0.01,
+          "detected": true,
+          "quarantined": false,
+          "runs": 99,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.0055576036255231024
+        },
+        "test_flaky_1_p02": {
+          "kind": "flaky",
+          "rate": 0.02,
+          "detected": true,
+          "quarantined": false,
+          "runs": 99,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.0055576036255231024
+        },
+        "test_flaky_2_p05": {
+          "kind": "flaky",
+          "rate": 0.05,
+          "detected": true,
+          "quarantined": true,
+          "runs": 99,
+          "failures": 5,
+          "flip_commits": 5,
+          "severity": 0.02176291355669112
+        },
+        "test_flaky_3_p05": {
+          "kind": "flaky",
+          "rate": 0.05,
+          "detected": true,
+          "quarantined": true,
+          "runs": 99,
+          "failures": 7,
+          "flip_commits": 7,
+          "severity": 0.034669789128209616
+        },
+        "test_flaky_4_p10": {
+          "kind": "flaky",
+          "rate": 0.1,
+          "detected": true,
+          "quarantined": true,
+          "runs": 99,
+          "failures": 10,
+          "flip_commits": 9,
+          "severity": 0.05579607351869982
+        },
+        "test_flaky_5_p10": {
+          "kind": "flaky",
+          "rate": 0.1,
+          "detected": true,
+          "quarantined": true,
+          "runs": 99,
+          "failures": 13,
+          "flip_commits": 12,
+          "severity": 0.07837166925941866
+        },
+        "test_flaky_6_p20": {
+          "kind": "flaky",
+          "rate": 0.2,
+          "detected": true,
+          "quarantined": true,
+          "runs": 99,
+          "failures": 15,
+          "flip_commits": 14,
+          "severity": 0.09402242321177301
+        },
+        "test_flaky_7_p30": {
+          "kind": "flaky",
+          "rate": 0.3,
+          "detected": true,
+          "quarantined": true,
+          "runs": 99,
+          "failures": 37,
+          "flip_commits": 23,
+          "severity": 0.28483033657505374
+        },
+        "test_flaky_8_p50": {
+          "kind": "flaky",
+          "rate": 0.5,
+          "detected": true,
+          "quarantined": true,
+          "runs": 99,
+          "failures": 46,
+          "flip_commits": 21,
+          "severity": 0.3695632983501778
+        },
+        "test_regression_0": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_1": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_2": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_3": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_outage_0": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 99,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.0055576036255231024
+        },
+        "test_outage_1": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 99,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.0055576036255231024
+        },
+        "test_outage_2": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 99,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.0055576036255231024
+        },
+        "test_outage_3": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 99,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.0055576036255231024
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "commits": 40,
+      "pytest_executions": 108,
+      "detected": {
+        "tp": 7,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.6363636363636364,
+        "recall": 0.7777777777777778,
+        "false_positives": [
+          "test_outage_0",
+          "test_outage_1",
+          "test_outage_2",
+          "test_outage_3"
+        ],
+        "missed": [
+          "test_flaky_0_p01",
+          "test_flaky_1_p02"
+        ]
+      },
+      "quarantined": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.5555555555555556,
+        "false_positives": [],
+        "missed": [
+          "test_flaky_0_p01",
+          "test_flaky_1_p02",
+          "test_flaky_2_p05",
+          "test_flaky_3_p05"
+        ]
+      },
+      "per_test": {
+        "test_flaky_0_p01": {
+          "kind": "flaky",
+          "rate": 0.01,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_flaky_1_p02": {
+          "kind": "flaky",
+          "rate": 0.02,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_flaky_2_p05": {
+          "kind": "flaky",
+          "rate": 0.05,
+          "detected": true,
+          "quarantined": false,
+          "runs": 108,
+          "failures": 5,
+          "flip_commits": 5,
+          "severity": 0.019934521435234432
+        },
+        "test_flaky_3_p05": {
+          "kind": "flaky",
+          "rate": 0.05,
+          "detected": true,
+          "quarantined": false,
+          "runs": 108,
+          "failures": 1,
+          "flip_commits": 1,
+          "severity": 0.0016363187318928617
+        },
+        "test_flaky_4_p10": {
+          "kind": "flaky",
+          "rate": 0.1,
+          "detected": true,
+          "quarantined": true,
+          "runs": 108,
+          "failures": 8,
+          "flip_commits": 8,
+          "severity": 0.038009793445671555
+        },
+        "test_flaky_5_p10": {
+          "kind": "flaky",
+          "rate": 0.1,
+          "detected": true,
+          "quarantined": true,
+          "runs": 108,
+          "failures": 13,
+          "flip_commits": 12,
+          "severity": 0.07170995898043296
+        },
+        "test_flaky_6_p20": {
+          "kind": "flaky",
+          "rate": 0.2,
+          "detected": true,
+          "quarantined": true,
+          "runs": 108,
+          "failures": 27,
+          "flip_commits": 20,
+          "severity": 0.17787718518702555
+        },
+        "test_flaky_7_p30": {
+          "kind": "flaky",
+          "rate": 0.3,
+          "detected": true,
+          "quarantined": true,
+          "runs": 108,
+          "failures": 31,
+          "flip_commits": 23,
+          "severity": 0.21019243295848952
+        },
+        "test_flaky_8_p50": {
+          "kind": "flaky",
+          "rate": 0.5,
+          "detected": true,
+          "quarantined": true,
+          "runs": 108,
+          "failures": 54,
+          "flip_commits": 28,
+          "severity": 0.407333152227769
+        },
+        "test_regression_0": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_1": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_2": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_regression_3": {
+          "kind": "regression",
+          "rate": null,
+          "detected": false,
+          "quarantined": false
+        },
+        "test_outage_0": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 108,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005093117606642764
+        },
+        "test_outage_1": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 108,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005093117606642764
+        },
+        "test_outage_2": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 108,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005093117606642764
+        },
+        "test_outage_3": {
+          "kind": "outage",
+          "rate": null,
+          "detected": true,
+          "quarantined": false,
+          "runs": 108,
+          "failures": 2,
+          "flip_commits": 2,
+          "severity": 0.005093117606642764
+        }
+      }
+    }
+  ]
+}

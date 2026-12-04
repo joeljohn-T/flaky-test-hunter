@@ -138,13 +138,15 @@ def report(results: list[dict], args) -> str:
     lines = [
         "# Benchmark results", "",
         f"Generated {time.strftime('%Y-%m-%d %H:%M:%S %Z')} by `python -m benchmark.run_benchmark "
-        f"--seeds {' '.join(map(str, args.seeds))} --commits {args.commits} --max-attempts {args.max_attempts}`.",
+        f"--seeds {' '.join(map(str, args.seeds))} --commits {args.commits} --max-attempts {args.max_attempts} "
+        f"--outage-tests {args.outage_tests}`.",
         "Every number below was measured by executing real pytest runs and the production detector; "
         "see the docstring of `benchmark/run_benchmark.py` for the setup.", "",
         f"Suite per seed: {N_STABLE} stable, {len(FLAKY_RATES)} flaky (p = {', '.join(map(str, FLAKY_RATES))}), "
         f"{len(REGRESSIONS)} real regressions, {N_OUTAGE_TESTS} tests hit by a CI outage on "
         f"{len(OUTAGE_COMMITS)} commits. Thresholds: MIN_RUNS_FOR_FLAKE={config.MIN_RUNS_FOR_FLAKE}, "
-        f"QUARANTINE_MIN_LOWER_BOUND={config.QUARANTINE_MIN_LOWER_BOUND}.", "",
+        f"QUARANTINE_MIN_LOWER_BOUND={config.QUARANTINE_MIN_LOWER_BOUND}, "
+        f"OUTAGE_MIN_FAILURES={config.OUTAGE_MIN_FAILURES} (0 = outage filter off).", "",
         "## Pooled over all seeds", "",
         "| Stage | TP | FP | FN | Precision | Recall |", "|---|---|---|---|---|---|",
         f"| Detected (flagged as flaky) | {pd['tp']} | {pd['fp']} | {pd['fn']} | {fmt(pd['precision'])} | {fmt(pd['recall'])} |",
@@ -177,13 +179,22 @@ def report(results: list[dict], args) -> str:
 
 
 def main():
+    global N_OUTAGE_TESTS
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3, 4, 5])
     ap.add_argument("--commits", type=int, default=40)
     ap.add_argument("--max-attempts", type=int, default=3)
+    ap.add_argument("--outage-tests", type=int, default=N_OUTAGE_TESTS,
+                    help="how many tests a simulated CI outage breaks at once")
+    ap.add_argument("--outage-min-failures", type=int, default=None,
+                    help="override OUTAGE_MIN_FAILURES (0 turns the outage filter off)")
     ap.add_argument("--keep", action="store_true", help="keep benchmark rows in the database")
     ap.add_argument("--out", default=str(Path(__file__).parent))
+    ap.add_argument("--name", default="", help="output file name (default: results)")
     args = ap.parse_args()
+    N_OUTAGE_TESTS = args.outage_tests
+    if args.outage_min_failures is not None:
+        config.OUTAGE_MIN_FAILURES = args.outage_min_failures
     db.migrate()
     results = []
     for s in args.seeds:
@@ -193,9 +204,10 @@ def main():
         print(f"seed {s}: {r['pytest_executions']} pytest runs in {time.time() - t0:.0f}s, "
               f"detected P={fmt(r['detected']['precision'])} R={fmt(r['detected']['recall'])}", flush=True)
     out = Path(args.out)
-    (out / "results.json").write_text(json.dumps({"args": vars(args), "results": results}, indent=2))
+    name = args.name or "results"
+    (out / f"{name}.json").write_text(json.dumps({"args": vars(args), "results": results}, indent=2))
     md = report(results, args)
-    (out / "results.md").write_text(md)
+    (out / f"{name}.md").write_text(md, encoding="utf-8")
     print(md)
 
 
